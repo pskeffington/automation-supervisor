@@ -1,0 +1,40 @@
+test_altered_field_after_signing_invalidates_signature (tests.security.test_policy.ApprovalReceiptTests.test_altered_field_after_signing_invalidates_signature) ... ok
+test_digest_mismatch_is_rejected (tests.security.test_policy.ApprovalReceiptTests.test_digest_mismatch_is_rejected) ... ok
+test_expired_receipt_is_rejected (tests.security.test_policy.ApprovalReceiptTests.test_expired_receipt_is_rejected) ... ok
+test_operation_mismatch_is_rejected (tests.security.test_policy.ApprovalReceiptTests.test_operation_mismatch_is_rejected) ... ok
+test_receipt_signed_with_other_key_is_rejected (tests.security.test_policy.ApprovalReceiptTests.test_receipt_signed_with_other_key_is_rejected) ... ok
+test_receipt_without_signature_is_rejected (tests.security.test_policy.ApprovalReceiptTests.test_receipt_without_signature_is_rejected) ... ok
+test_self_approval_is_rejected (tests.security.test_policy.ApprovalReceiptTests.test_self_approval_is_rejected) ... ok
+test_target_mismatch_is_rejected (tests.security.test_policy.ApprovalReceiptTests.test_target_mismatch_is_rejected) ... ok
+test_task_mismatch_is_rejected (tests.security.test_policy.ApprovalReceiptTests.test_task_mismatch_is_rejected) ... ok
+test_unauthorized_approver_is_rejected (tests.security.test_policy.ApprovalReceiptTests.test_unauthorized_approver_is_rejected) ... ok
+test_valid_receipt_authorizes_exact_operation (tests.security.test_policy.ApprovalReceiptTests.test_valid_receipt_authorizes_exact_operation) ... ok
+test_privileged_operation_from_tier_one_ceiling_is_hard_denied (tests.security.test_policy.OperationTierTests.test_privileged_operation_from_tier_one_ceiling_is_hard_denied) ... ok
+test_privileged_operation_without_receipt_requires_approval (tests.security.test_policy.OperationTierTests.test_privileged_operation_without_receipt_requires_approval) ... ok
+test_tier_one_operation_within_tier_one_ceiling_is_allowed (tests.security.test_policy.OperationTierTests.test_tier_one_operation_within_tier_one_ceiling_is_allowed) ... ok
+test_tier_zero_operation_within_ceiling_is_allowed (tests.security.test_policy.OperationTierTests.test_tier_zero_operation_within_ceiling_is_allowed) ... ok
+test_unknown_ceiling_is_denied (tests.security.test_policy.OperationTierTests.test_unknown_ceiling_is_denied) ... ok
+test_unknown_operation_is_default_denied (tests.security.test_policy.OperationTierTests.test_unknown_operation_is_default_denied) ... ok
+test_approval_pause_and_resume_is_legal (tests.unit.test_contracts.LifecycleTransitionTests.test_approval_pause_and_resume_is_legal) ... ok
+test_rejected_approval_rolls_back_then_cancels (tests.unit.test_contracts.LifecycleTransitionTests.test_rejected_approval_rolls_back_then_cancels) ... ok
+test_skipping_from_queue_to_success_is_rejected (tests.unit.test_contracts.LifecycleTransitionTests.test_skipping_from_queue_to_success_is_rejected) ... ok
+test_terminal_states_admit_no_transition (tests.unit.test_contracts.LifecycleTransitionTests.test_terminal_states_admit_no_transition) ... ok
+test_transition_table_covers_every_state (tests.unit.test_contracts.LifecycleTransitionTests.test_transition_table_covers_every_state) ... ok
+test_unknown_state_is_rejected (tests.unit.test_contracts.LifecycleTransitionTests.test_unknown_state_is_rejected) ... ok
+test_schema_enumerations_match_code_constants (tests.unit.test_contracts.SchemaConsistencyTests.test_schema_enumerations_match_code_constants) ... ok
+test_schema_required_fields_are_produced_by_builder (tests.unit.test_contracts.SchemaConsistencyTests.test_schema_required_fields_are_produced_by_builder) ... ok
+test_boolean_is_not_accepted_as_priority (tests.unit.test_contracts.TaskRecordValidationTests.test_boolean_is_not_accepted_as_priority) ... ok
+test_built_record_passes_validation (tests.unit.test_contracts.TaskRecordValidationTests.test_built_record_passes_validation) ... ok
+test_malformed_artifact_digest_is_rejected (tests.unit.test_contracts.TaskRecordValidationTests.test_malformed_artifact_digest_is_rejected) ... ok
+test_missing_required_field_is_named (tests.unit.test_contracts.TaskRecordValidationTests.test_missing_required_field_is_named) ... ok
+test_non_object_is_rejected (tests.unit.test_contracts.TaskRecordValidationTests.test_non_object_is_rejected) ... ok
+test_out_of_range_priority_is_rejected (tests.unit.test_contracts.TaskRecordValidationTests.test_out_of_range_priority_is_rejected) ... ok
+test_retry_bound_above_ten_is_rejected (tests.unit.test_contracts.TaskRecordValidationTests.test_retry_bound_above_ten_is_rejected) ... ok
+test_short_idempotency_key_is_rejected (tests.unit.test_contracts.TaskRecordValidationTests.test_short_idempotency_key_is_rejected) ... ok
+test_unknown_policy_tier_is_rejected (tests.unit.test_contracts.TaskRecordValidationTests.test_unknown_policy_tier_is_rejected) ... ok
+test_well_formed_artifact_is_accepted (tests.unit.test_contracts.TaskRecordValidationTests.test_well_formed_artifact_is_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.002s
+
+OK

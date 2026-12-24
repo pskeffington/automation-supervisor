@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://internal.local/schemas/task-lifecycle.v1.0.0.json",
+  "title": "UnattendedAITaskLifecycle",
+  "type": "object",
+  "required": ["schema_version", "task_id", "idempotency_key", "workflow_type", "policy_tier", "priority", "lifecycle_state", "principal", "timestamps", "retry_policy", "artifacts"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "task_id": { "type": "string", "description": "Stable Temporal Workflow ID" },
+    "run_id": { "type": "string", "description": "Current Temporal Run ID (changes on Continue-As-New)" },
+    "idempotency_key": { "type": "string", "minLength": 16 },
+    "workflow_type": { "enum": ["coding_task", "research_task", "inference_batch", "config_change"] },
+    "policy_tier": { "enum": ["TIER_0_READONLY", "TIER_1_REVERSIBLE", "TIER_2_PRIVILEGED"] },
+    "priority": {
+      "type": "object",
+      "required": ["key", "fairness_key"],
+      "properties": {
+        "key": { "type": "integer", "minimum": 1, "maximum": 5, "default": 3 },
+        "fairness_key": { "type": "string" },
+        "fairness_weight": { "type": "number", "exclusiveMinimum": 0, "default": 1.0 }
+      }
+    },
+    "lifecycle_state": { "enum": ["QUEUED", "PLANNING_AQC", "RUNNING", "AWAITING_APPROVAL", "ROLLING_BACK", "SUCCEEDED", "FAILED", "CANCELLED", "TIMED_OUT"] },
+    "approval_gate": {
+      "type": "object",
+      "properties": {
+        "required": { "type": "boolean" },
+        "decision": { "enum": ["PENDING", "APPROVED", "REJECTED", "EXPIRED"] },
+        "approver_principal": { "type": "string" },
+        "decision_timestamp": { "type": "string", "format": "date-time" },
+        "expires_at": { "type": "string", "format": "date-time" },
+        "rationale": { "type": "string" }
+      }
+    },
+    "principal": {
+      "type": "object",
+      "required": ["actor_id", "auth_source"],
+      "properties": {
+        "actor_id": { "type": "string" },
+        "auth_source": { "enum": ["oidc_user", "service_account", "scheduled_trigger"] }
+      }
+    },
+    "retry_policy": {
+      "type": "object",
+      "required": ["max_attempts", "current_attempt"],
+      "properties": {
+        "max_attempts": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "current_attempt": { "type": "integer", "minimum": 1 },
+        "non_retryable_errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "heartbeat": {
+      "type": "object",
+      "properties": {
+        "last_seen": { "type": "string", "format": "date-time" },
+        "checkpoint_ref": { "type": "string" },
+        "tokens_consumed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "uri", "sha256", "size_bytes"],
+        "properties": {
+          "role": { "enum": ["input_spec", "aqc_plan", "git_diff", "eval_receipt", "stdout_log"] },
+          "uri": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "size_bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "required": ["created_at", "updated_at"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "audit_error": {
+      "type": ["object", "null"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "retryable": { "type": "boolean" }
+      }
+    }
+  }
+}

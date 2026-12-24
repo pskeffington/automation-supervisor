@@ -1,0 +1,17 @@
+{
+  "project": "automation-supervisor",
+  "milestone": "M01",
+  "pass": "M01.1",
+  "status": "complete-for-pass-scope",
+  "runtime": {"python": "3.12.3", "third_party_dependencies": []},
+  "contracts": {"task_lifecycle_schema": "1.0.0"},
+  "verification": {
+    "unittest_tests": 35,
+    "unittest_failures": 0,
+    "unittest_errors": 0,
+    "bytecode_compile_exit": 0,
+    "network": "disabled in container"
+  },
+  "not_verified": ["Temporal", "PostgreSQL", "Kueue", "Kubernetes", "Rust build", "upstream dependency versions"],
+  "next_pass": "M01.2a"
+}
